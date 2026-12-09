@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criar conta | Induslab</title>
+<link rel="stylesheet" href="formularios.css">
+</head>
+<body class="if-page">
+<main class="if-wrap">
+
+  <p class="if-kicker">Minha conta</p>
+  <h1 class="if-title">Criar conta</h1>
+  <p class="if-lead">Já tem cadastro? <a href="/customer/account/login/">Entrar</a>. Campos com <span class="if-req">*</span> são obrigatórios.</p>
+
+  <!-- Demonstração: aparece após o envio válido. Na integração, seguir o fluxo padrão do Magento. -->
+  <div class="if-alert if-alert--ok" id="cad-sucesso" tabindex="-1" hidden>Conta criada com sucesso.</div>
+
+  <form class="if-form" id="cad-form" data-if-form data-sucesso="cad-sucesso" action="#" method="post" autocomplete="on">
+
+    <div data-aviso role="alert" hidden></div>
+
+    <!-- 1. TIPO DE CLIENTE: primeiro campo, define o restante -->
+    <section class="if-sec" aria-labelledby="cad-s1">
+      <h2 class="if-sec__title" id="cad-s1">Tipo de cliente</h2>
+      <fieldset class="if-seg">
+        <legend class="if-label">Você vai se cadastrar como <span class="if-req" aria-hidden="true">*</span></legend>
+        <div class="if-seg__opts">
+          <label class="if-pill"><input type="radio" name="tipo_cliente" value="pj" checked required><span>Pessoa jurídica (CNPJ)</span></label>
+          <label class="if-pill"><input type="radio" name="tipo_cliente" value="pf"><span>Pessoa física (CPF)</span></label>
+        </div>
+      </fieldset>
+
+      <!-- PJ -->
+      <div class="if-grid" data-if="tipo_cliente:pj">
+        <div class="if-field">
+          <label class="if-label" for="cad-cnpj">CNPJ <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cad-cnpj" name="cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" data-mask="cnpj" data-valida="cnpj" data-cnpja required>
+          <p class="if-hint" data-cnpja-status>A razão social é preenchida automaticamente.</p>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cad-razao">Razão social <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cad-razao" name="razao_social" maxlength="150" autocomplete="organization" data-cnpja-alvo="razao" required>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cad-fantasia">Nome fantasia <span class="if-opt">(opcional)</span></label>
+          <input class="if-input" id="cad-fantasia" name="nome_fantasia" maxlength="100" data-cnpja-alvo="fantasia">
+        </div>
+      </div>
+
+      <!-- PF -->
+      <div class="if-grid" data-if="tipo_cliente:pf" hidden>
+        <div class="if-field">
+          <label class="if-label" for="cad-cpf">CPF <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cad-cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" data-mask="cpf" data-valida="cpf" required>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cad-inst">Instituição vinculada <span class="if-opt">(opcional)</span></label>
+          <input class="if-input" id="cad-inst" name="instituicao" maxlength="50" placeholder="Ex.: universidade" data-contador>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DADOS DE CONTATO -->
+    <section class="if-sec" aria-labelledby="cad-s2">
+      <h2 class="if-sec__title" id="cad-s2">Dados de contato</h2>
+      <div class="if-field">
+        <label class="if-label" for="cad-nome">Nome completo <span class="if-req" aria-hidden="true">*</span></label>
+        <input class="if-input" id="cad-nome" name="nome" maxlength="100" autocomplete="name" data-mask="letras" data-valida="nome" required>
+      </div>
+      <div class="if-grid">
+        <div class="if-field">
+          <label class="if-label" for="cad-email">E-mail <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cad-email" name="email" type="email" maxlength="100" autocomplete="email" data-valida="email" required>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cad-tel">Telefone <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cad-tel" name="telefone" type="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" autocomplete="tel-national" data-mask="tel" required>
+          <label class="if-check if-check--inline"><input type="checkbox" name="telefone_whatsapp" value="1"> Este número é WhatsApp</label>
+        </div>
+      </div>
+      <div class="if-grid">
+        <div class="if-field">
+          <label class="if-label" for="cad-senha">Senha <span class="if-req" aria-hidden="true">*</span></label>
+          <div class="if-pass">
+            <input class="if-input" id="cad-senha" name="senha" type="password" autocomplete="new-password" data-valida="senha" data-diferente="cad-email cad-nome" aria-describedby="cad-regras" required>
+            <button type="button" class="if-eye" aria-label="Mostrar senha" aria-pressed="false">
+              <svg class="if-eye__on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="if-eye__off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0112 5c6 0 9.5 7 9.5 7a17 17 0 01-2.6 3.4M6.6 6.6C3.9 8.3 2.5 12 2.5 12S6 19 12 19a9.6 9.6 0 005.4-1.6"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cad-senha2">Confirmar senha <span class="if-req" aria-hidden="true">*</span></label>
+          <div class="if-pass">
+            <input class="if-input" id="cad-senha2" name="senha_confirmacao" type="password" autocomplete="new-password" data-valida="confirma" data-confirma="cad-senha" required>
+            <button type="button" class="if-eye" aria-label="Mostrar senha" aria-pressed="false">
+              <svg class="if-eye__on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="if-eye__off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0112 5c6 0 9.5 7 9.5 7a17 17 0 01-2.6 3.4M6.6 6.6C3.9 8.3 2.5 12 2.5 12S6 19 12 19a9.6 9.6 0 005.4-1.6"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg>
+            </button>
+          </div>
+          <p class="if-hint if-hint--ok" data-senha-ok hidden>As senhas conferem.</p>
+        </div>
+      </div>
+      <!-- Bis2Bis: alinhar as regras com a política de senha do Magento -->
+      <ul class="if-rules" id="cad-regras">
+        <li data-regra="min">No mínimo 8 caracteres</li>
+        <li data-regra="minuscula">Uma letra minúscula</li>
+        <li data-regra="maiuscula">Uma letra maiúscula</li>
+        <li data-regra="numero">Um número</li>
+        <li data-regra="especial">Um caractere especial (! @ # $ %)</li>
+        <li data-regra="diferente">Diferente do e-mail e do nome</li>
+      </ul>
+    </section>
+
+    <!-- 3. ENDEREÇO (ViaCEP) -->
+    <section class="if-sec" aria-labelledby="cad-s3" data-cep-grupo>
+      <h2 class="if-sec__title" id="cad-s3">Endereço</h2>
+      <div class="if-grid if-grid--cep">
+        <div class="if-field">
+          <label class="if-label" for="cad-cep">CEP <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cad-cep" name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" data-mask="cep" data-viacep required>
+          <button type="button" class="if-btn-sec" aria-expanded="false" aria-controls="cad-cepbusca" data-cep-busca-abrir><svg class="if-btn-sec__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>Não sei meu CEP</button>
+          <p class="if-hint" data-cep-status aria-live="polite"></p>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cad-rua">Rua <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cad-rua" name="rua" maxlength="120" autocomplete="address-line1" data-cep="logradouro" required>
+        </div>
+      </div>
+      <!-- Busca de CEP pelo endereço (ViaCEP). Campos sem name e fora da validação. -->
+      <div class="if-cepbusca" id="cad-cepbusca" data-cep-busca hidden>
+        <p class="if-cepbusca__intro">Informe a UF, a cidade e a rua. Depois escolha o CEP na lista.</p>
+        <div class="if-cepbusca__campos">
+          <div class="if-field">
+            <label class="if-label" for="cad-busca-uf">UF</label>
+            <select class="if-input" id="cad-busca-uf" data-cep-busca-uf data-ignorar-validacao>
+              <option value="">Selecione</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option>
+              <option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+            </select>
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cad-busca-cidade">Cidade</label>
+            <input class="if-input" id="cad-busca-cidade" maxlength="60" data-mask="letras" data-cep-busca-cidade data-ignorar-validacao>
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cad-busca-rua">Rua</label>
+            <input class="if-input" id="cad-busca-rua" maxlength="120" data-cep-busca-rua data-ignorar-validacao>
+          </div>
+        </div>
+        <button type="button" class="if-btn if-btn--sm" data-cep-busca-buscar>Buscar CEP</button>
+        <div class="if-cepbusca__res" aria-live="polite" data-cep-busca-res></div>
+      </div>
+      <div class="if-grid if-grid--num">
+        <div class="if-field">
+          <label class="if-label" for="cad-num">Número <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cad-num" name="numero" inputmode="numeric" maxlength="5" data-mask="num5" required>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cad-comp">Complemento <span class="if-opt">(opcional)</span></label>
+          <input class="if-input" id="cad-comp" name="complemento" maxlength="60" autocomplete="address-line2">
+        </div>
+      </div>
+      <div class="if-field">
+        <label class="if-label" for="cad-bairro">Bairro <span class="if-req" aria-hidden="true">*</span></label>
+        <input class="if-input" id="cad-bairro" name="bairro" maxlength="60" data-cep="bairro" required>
+      </div>
+      <div class="if-grid if-grid--cid">
+        <div class="if-field">
+          <label class="if-label" for="cad-cidade">Cidade <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cad-cidade" name="cidade" maxlength="60" autocomplete="address-level2" data-cep="localidade" data-mask="letras" required>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cad-uf">UF <span class="if-req" aria-hidden="true">*</span></label>
+          <select class="if-input" id="cad-uf" name="uf" autocomplete="address-level1" data-cep="uf" required>
+            <option value="">Selecione</option>
+            <option>AC</option>
+            <option>AL</option>
+            <option>AP</option>
+            <option>AM</option>
+            <option>BA</option>
+            <option>CE</option>
+            <option>DF</option>
+            <option>ES</option>
+            <option>GO</option>
+            <option>MA</option>
+            <option>MT</option>
+            <option>MS</option>
+            <option>MG</option>
+            <option>PA</option>
+            <option>PB</option>
+            <option>PR</option>
+            <option>PE</option>
+            <option>PI</option>
+            <option>RJ</option>
+            <option>RN</option>
+            <option>RS</option>
+            <option>RO</option>
+            <option>RR</option>
+            <option>SC</option>
+            <option>SP</option>
+            <option>SE</option>
+            <option>TO</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SOBRE VOCÊ + LGPD -->
+    <section class="if-sec" aria-labelledby="cad-s4">
+      <h2 class="if-sec__title" id="cad-s4">Sobre você</h2>
+      <div class="if-field">
+        <label class="if-label" for="cad-area">Área de atuação <span class="if-opt">(opcional)</span></label>
+        <select class="if-input" id="cad-area" name="area_atuacao">
+          <option value="">Selecione</option>
+          <option>Biologia molecular</option>
+          <option>Microbiologia</option>
+          <option>Cultura celular</option>
+          <option>Análises clínicas</option>
+          <option>Controle de qualidade</option>
+          <option>Pesquisa</option>
+          <option>Indústria</option>
+          <option>Ensino</option>
+          <option value="outra">Outra</option>
+        </select>
+      </div>
+      <div class="if-field" data-if="area_atuacao:outra" hidden>
+        <label class="if-label" for="cad-area-outra">Qual a sua área de atuação? <span class="if-req" aria-hidden="true">*</span></label>
+        <input class="if-input" id="cad-area-outra" name="area_atuacao_outra" maxlength="100" data-contador required>
+      </div>
+
+      <label class="if-check"><input type="checkbox" name="aceite_privacidade" value="1" required> <span>Li e aceito a <a href="/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a>. <span class="if-req" aria-hidden="true">*</span></span></label>
+      <!-- LGPD: caixa separada e desmarcada por padrão -->
+      <label class="if-check"><input type="checkbox" name="optin_novidades" value="1"> <span>Quero receber novidades e ofertas por e-mail e WhatsApp.</span></label>
+
+      <button type="submit" class="if-btn">Criar conta</button>
+    </section>
+
+  </form>
+</main>
+<script src="formularios.js"></script>
+</body>
+</html>

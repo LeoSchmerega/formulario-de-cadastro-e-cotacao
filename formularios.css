@@ -1,0 +1,171 @@
+/* =========================================================
+   INDUSLAB - Formulários de cadastro e cotação
+   Prefixo: if- (induslab form)
+   ========================================================= */
+:root{
+  --if-900:#16264D; --if-700:#1F3466; --if-600:#2F4A8B; --if-300:#9FB3E0;
+  --if-200:#D6DEEF; --if-100:#E8EDF7; --if-50:#F4F6FA;
+  --if-title:#1F2937; --if-text:#374151; --if-muted:#6B7280; --if-border:#E3E6EC;
+  --if-input:#D1D5DB; --if-ok:#11806A; --if-err:#C62828;
+}
+
+.if-page{margin:0;background:var(--if-50);font-family:Arial,Helvetica,sans-serif;color:var(--if-text);line-height:1.5}
+.if-page *,.if-page *::before,.if-page *::after{box-sizing:border-box}
+.if-wrap{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+
+/* Cabeçalho */
+.if-kicker{margin:0 0 6px;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:var(--if-600)}
+.if-title{margin:0;font-size:32px;line-height:1.2;color:var(--if-700)}
+.if-lead{margin:8px 0 28px;font-size:15px;color:var(--if-muted)}
+.if-lead a{color:var(--if-600)}
+
+/* Seções */
+.if-form{display:flex;flex-direction:column;gap:20px}
+.if-sec{margin:0;padding:28px;border:1px solid var(--if-border);border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:18px;min-width:0}
+.if-sec__title{margin:0;font-size:18px;color:var(--if-700)}
+.if-sub{padding:20px;border-radius:8px;background:var(--if-50);display:flex;flex-direction:column;gap:16px}
+.if-sub__title{margin:0;font-size:15px;font-weight:bold;color:var(--if-700)}
+.if-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.if-grid--cep{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.if-grid--num{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+/* Cidade + UF: a UF tem largura fixa para caber "Selecione" e a sigla sem cortar */
+.if-grid--cid{grid-template-columns:minmax(0,1fr) 110px}
+.if-grid--cid select.if-input{padding-left:10px;padding-right:28px;background-position:right 8px center}
+[hidden]{display:none !important}
+
+/* Campos */
+.if-field{display:flex;flex-direction:column;min-width:0}
+.if-label{display:block;margin:0 0 6px;padding:0;font-size:14px;font-weight:bold;color:var(--if-title)}
+.if-req{color:var(--if-err)}
+.if-opt{font-weight:normal;color:var(--if-muted)}
+.if-input{width:100%;height:44px;padding:0 12px;border:1px solid var(--if-input);border-radius:6px;background:#fff;font:15px Arial,Helvetica,sans-serif;color:var(--if-text);transition:border-color .2s,box-shadow .2s}
+textarea.if-input{height:auto;min-height:110px;padding:10px 12px;resize:vertical}
+textarea.if-input--obs{height:140px;min-height:140px;max-height:320px;resize:vertical;overflow-y:auto}
+/* Seta própria: o espaço da seta fica igual em todos os navegadores (padding-right reservado para ela) */
+select.if-input{padding-right:32px;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236B7280' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px;cursor:pointer}
+select.if-input::-ms-expand{display:none}
+.if-input:focus{outline:none;border-color:var(--if-600);box-shadow:0 0 0 3px var(--if-200)}
+.if-input[readonly]{background:var(--if-50);color:var(--if-muted)}
+.if-input:disabled{background-color:var(--if-50);color:var(--if-muted);cursor:not-allowed}
+.if-input[aria-invalid="true"]{border-color:var(--if-err)}
+.if-input[aria-invalid="true"]:focus{box-shadow:0 0 0 3px #F8D7D7}
+.if-hint{margin:6px 0 0;font-size:13px;color:var(--if-muted)}
+.if-hint--ok{color:var(--if-ok);font-weight:bold}
+.if-err{margin:6px 0 0;font-size:13px;font-weight:bold;color:var(--if-err)}
+.if-err:empty{display:none}
+.if-count{margin:4px 0 0;font-size:12px;color:var(--if-muted);text-align:right}
+.if-count.is-limite{color:var(--if-err);font-weight:bold}
+
+/* Senha */
+.if-pass{position:relative}
+.if-pass .if-input{padding-right:52px}
+.if-eye{position:absolute;top:0;right:0;width:48px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--if-muted);cursor:pointer;border-radius:6px}
+.if-eye:hover{color:var(--if-600)}
+.if-eye:focus-visible{outline:3px solid var(--if-300);outline-offset:-3px}
+.if-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.if-eye .if-eye__off{display:none}
+.if-eye[aria-pressed="true"] .if-eye__on{display:none}
+.if-eye[aria-pressed="true"] .if-eye__off{display:block}
+.if-rules{margin:0;padding:12px 16px;list-style:none;border-radius:6px;background:var(--if-50);font-size:13px;color:var(--if-muted)}
+.if-rules li::before{content:"•";display:inline-block;width:16px}
+.if-rules li.is-ok{color:var(--if-ok);font-weight:bold}
+.if-rules li.is-ok::before{content:"✓"}
+
+/* Opções em pílula (radios) */
+.if-seg{margin:0;padding:0;border:0;min-width:0}
+.if-seg__opts{display:flex;flex-wrap:wrap;gap:10px}
+.if-pill{position:relative;flex:1 1 200px;cursor:pointer}
+.if-pill input{position:absolute;opacity:0;width:1px;height:1px}
+.if-pill span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;border:1px solid var(--if-600);border-radius:999px;background:#fff;font-size:14px;font-weight:bold;color:var(--if-600);text-align:center;transition:background .2s,color .2s}
+.if-pill:hover span{background:var(--if-100)}
+.if-pill input:checked+span{background:var(--if-600);color:#fff}
+.if-pill input:focus-visible+span{outline:3px solid var(--if-300);outline-offset:2px}
+.if-seg--short .if-seg__opts{max-width:420px}
+
+/* Radios e checkboxes simples */
+.if-row{display:flex;flex-wrap:wrap;gap:12px 24px}
+.if-check{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--if-text);cursor:pointer}
+.if-check input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--if-600)}
+.if-check a{color:var(--if-600)}
+.if-check--inline{margin-top:10px;align-items:center}
+
+/* Anexo */
+.if-file__input{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;overflow:hidden}
+.if-drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px;border:2px dashed var(--if-300);border-radius:8px;background:#fff;text-align:center;font-size:14px;color:var(--if-text);cursor:pointer;transition:background .2s,border-color .2s}
+.if-drop:hover,.if-drop.is-over{background:var(--if-100);border-color:var(--if-600)}
+.if-file__input:focus-visible + .if-drop{outline:3px solid var(--if-300);outline-offset:2px}
+.if-drop[hidden]{display:none}
+.if-drop *{pointer-events:none}
+.if-drop.is-cheia{opacity:.5;cursor:not-allowed}
+.if-drop.is-cheia:hover{background:#fff;border-color:var(--if-300)}
+.if-drop__icon{width:28px;height:28px;color:var(--if-600)}
+.if-drop__link{color:var(--if-600);font-weight:bold;text-decoration:underline}
+.if-drop__hint{font-size:12px;color:var(--if-muted)}
+/* Lista de arquivos escolhidos */
+.if-files{margin:12px 0 0;padding:0;list-style:none;border:1px solid var(--if-border);border-radius:8px;background:#fff}
+.if-files[hidden],.if-files__count[hidden]{display:none}
+.if-files__item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--if-border);font-size:14px}
+.if-files__item:last-child{border-bottom:0}
+.if-files__icon{flex:none;width:22px;height:22px;color:var(--if-600)}
+.if-files__info{flex:1;min-width:0;display:flex;flex-direction:column}
+.if-files__name{font-weight:bold;color:var(--if-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.if-files__size{font-size:13px;color:var(--if-muted)}
+.if-files__remove{flex:none;padding:4px 0;border:0;background:none;color:var(--if-err);font:14px Arial,Helvetica,sans-serif;cursor:pointer}
+.if-files__remove:hover{text-decoration:underline}
+.if-files__remove:focus-visible{outline:3px solid var(--if-300);outline-offset:2px;border-radius:2px}
+.if-files__count{margin:6px 0 0;font-size:12px;color:var(--if-muted)}
+.if-field .if-file__input ~ .if-err{white-space:pre-line} /* um arquivo recusado por linha */
+
+/* Botões */
+.if-btn{align-self:flex-start;min-height:48px;padding:0 32px;border:0;border-radius:999px;background:var(--if-600);color:#fff;font:bold 16px Arial,Helvetica,sans-serif;cursor:pointer;transition:background .2s,box-shadow .2s,transform .2s}
+.if-btn:hover{background:var(--if-700);box-shadow:0 6px 16px rgba(31,52,102,.25);transform:translateY(-1px)}
+.if-btn:active{transform:none;box-shadow:none}
+.if-btn:focus-visible{outline:3px solid var(--if-300);outline-offset:2px}
+.if-btn[disabled]{opacity:.6;cursor:wait;transform:none}
+
+.if-btn--sm{min-height:44px;padding:0 20px;font-size:14px}
+
+/* Botão secundário (ex.: "Não sei meu CEP", logo abaixo do campo CEP) */
+.if-btn-sec{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:40px;margin:8px 0 0;padding:0 14px;border:1px solid var(--if-600);border-radius:999px;background:#fff;color:var(--if-600);font:bold 14px Arial,Helvetica,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.if-btn-sec:hover{background:var(--if-100)}
+.if-btn-sec:focus-visible{outline:3px solid var(--if-300);outline-offset:2px}
+.if-btn-sec[aria-expanded="true"]{background:var(--if-600);color:#fff}
+.if-btn-sec[aria-expanded="true"]:hover{background:var(--if-700)}
+.if-btn-sec__icon{width:18px;height:18px;flex:none}
+
+/* Busca de CEP pelo endereço */
+.if-cepbusca{display:grid;gap:12px;padding:16px;border:1px solid var(--if-border);border-radius:8px;background:var(--if-50)}
+.if-cepbusca__intro{margin:0;font-size:13px;color:var(--if-muted)}
+.if-cepbusca__campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,3fr);gap:12px}
+.if-cepbusca .if-btn{justify-self:start}
+.if-cepbusca__res:empty{display:none}
+.if-cepbusca__res .if-hint{margin:0 0 8px}
+.if-cepbusca__lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.if-cepbusca__item{display:block;width:100%;padding:10px 12px;border:1px solid var(--if-border);border-radius:6px;background:#fff;font:14px Arial,Helvetica,sans-serif;color:var(--if-text);text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.if-cepbusca__item strong{color:var(--if-700)}
+.if-cepbusca__item:hover{background:var(--if-100)}
+.if-cepbusca__item:focus-visible{outline:3px solid var(--if-300);outline-offset:1px}
+
+/* Avisos */
+.if-alert{padding:14px 16px;border-radius:8px;font-size:14px;line-height:1.5}
+.if-alert--info{background:#FFF8EC;color:#7A4100}
+.if-alert--err{background:#FDECEC;color:var(--if-err);font-weight:bold}
+.if-alert--ok{background:#E7F5F1;color:var(--if-ok);font-weight:bold}
+
+/* Confirmação da cotação */
+.if-done{padding:40px 28px;border:1px solid var(--if-border);border-radius:10px;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.if-done svg{width:56px;height:56px;fill:none;stroke:var(--if-ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.if-done h2{margin:0;font-size:24px;color:var(--if-700)}
+.if-done p{margin:0;font-size:16px;color:var(--if-text)}
+.if-done .if-hint{font-size:14px}
+
+@media (max-width:560px){
+  .if-wrap{padding:28px 14px 48px}
+  .if-title{font-size:26px}
+  .if-sec{padding:20px}
+  .if-grid--cep,.if-grid--num,.if-grid--cid{grid-template-columns:1fr}
+  .if-btn{align-self:stretch}
+  .if-cepbusca__campos{grid-template-columns:1fr}
+  .if-cepbusca .if-btn{justify-self:stretch}
+  .if-files__name{white-space:normal;overflow-wrap:anywhere}
+}
