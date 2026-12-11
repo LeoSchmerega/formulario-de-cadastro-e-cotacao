@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enviar cotação | Induslab</title>
+<link rel="stylesheet" href="formularios.css">
+</head>
+<body class="if-page">
+<!-- DEMONSTRAÇÃO: remover na integração (Bis2Bis) -->
+<nav class="if-demo" aria-label="Navegação da demonstração">
+  <span class="if-demo__txt">Protótipo · Induslab</span>
+  <a class="if-demo__btn" href="cadastro.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Ver cadastro</a>
+</nav>
+<main class="if-wrap">
+
+  <p class="if-kicker">Cotação</p>
+  <h1 class="if-title">Enviar cotação</h1>
+  <p class="if-lead">Confira os dados abaixo. Campos com <span class="if-req">*</span> são obrigatórios.</p>
+
+  <!-- Confirmação (demonstração). Bis2Bis: trocar [Nº] pelo número real da cotação do Cart2Quote. -->
+  <div class="if-done" id="cot-sucesso" tabindex="-1" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+    <h2>Cotação nº [Nº] enviada</h2>
+    <p>Um consultor vai te chamar no WhatsApp em até 10 minutos (horário comercial).</p>
+    <p class="if-hint">Você também recebe uma cópia por e-mail.</p>
+  </div>
+
+  <form class="if-form" id="cot-form" data-if-form data-sucesso="cot-sucesso" action="#" method="post" enctype="multipart/form-data" autocomplete="on">
+
+    <div data-aviso role="alert" hidden></div>
+
+    <!-- 1. IDENTIFICAÇÃO. Bis2Bis: com o cliente logado, preencher com os dados do cadastro. -->
+    <section class="if-sec" aria-labelledby="cot-s1">
+      <h2 class="if-sec__title" id="cot-s1">1. Identificação do comprador</h2>
+      <div class="if-grid">
+        <div class="if-field">
+          <label class="if-label" for="cot-doc">CPF ou CNPJ <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cot-doc" name="documento" inputmode="numeric" maxlength="18" placeholder="Digite o CPF ou o CNPJ" data-mask="doc" data-valida="doc" data-cnpja required>
+          <input type="hidden" name="doc_tipo" value="">
+          <p class="if-hint" data-doc-status>Informe o documento de quem está comprando.</p>
+          <p class="if-hint" data-cnpja-status hidden></p>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cot-nome">Razão social ou nome completo <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cot-nome" name="nome_comprador" maxlength="150" data-cnpja-alvo="razao" required>
+        </div>
+      </div>
+      <div class="if-grid" data-if="doc_tipo:cnpj" hidden>
+        <div class="if-field">
+          <label class="if-label" for="cot-ie">Inscrição estadual <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cot-ie" name="inscricao_estadual" maxlength="20" data-mask="ie" data-isento="cot-ie-isento" data-msg-obrigatorio="Informe a inscrição estadual ou marque Isento." aria-describedby="cot-ie-ajuda" required>
+          <p class="if-hint" id="cot-ie-ajuda">Necessária para emitir a nota fiscal corretamente.</p>
+          <label class="if-check if-check--inline"><input type="checkbox" id="cot-ie-isento" name="ie_isento" value="1"> Isento</label>
+        </div>
+      </div>
+
+      <fieldset class="if-seg">
+        <legend class="if-label">Quem vai pagar esta compra? <span class="if-req" aria-hidden="true">*</span></legend>
+        <div class="if-seg__opts">
+          <label class="if-pill"><input type="radio" name="pagador" value="proprio" checked required><span>Recurso próprio ou da empresa</span></label>
+          <label class="if-pill"><input type="radio" name="pagador" value="projeto"><span>Pessoa física com verba de projeto</span></label>
+          <label class="if-pill"><input type="radio" name="pagador" value="publico"><span>Órgão ou instituição pública</span></label>
+        </div>
+      </fieldset>
+
+      <div class="if-sub" data-if="pagador:projeto" hidden>
+        <p class="if-sub__title">Verba de projeto</p>
+        <div class="if-grid">
+          <div class="if-field">
+            <label class="if-label" for="cot-proj">Número do projeto <span class="if-req" aria-hidden="true">*</span></label>
+            <input class="if-input" id="cot-proj" name="projeto_numero" maxlength="40" required>
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cot-agencia">Agência de fomento <span class="if-req" aria-hidden="true">*</span></label>
+            <select class="if-input" id="cot-agencia" name="projeto_agencia" required>
+              <option value="">Selecione</option>
+              <option>FAPESP</option><option>CNPq</option><option>CAPES</option><option>Fundação Araucária</option>
+              <option value="outra">Outra</option>
+            </select>
+          </div>
+          <div class="if-field" data-if="projeto_agencia:outra" hidden>
+            <label class="if-label" for="cot-agencia-outra">Qual agência? <span class="if-req" aria-hidden="true">*</span></label>
+            <input class="if-input" id="cot-agencia-outra" name="projeto_agencia_outra" maxlength="60" required>
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cot-inst">Instituição vinculada <span class="if-req" aria-hidden="true">*</span></label>
+            <input class="if-input" id="cot-inst" name="projeto_instituicao" maxlength="50" data-contador required>
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cot-coord">Coordenador do projeto <span class="if-opt">(se for outra pessoa)</span></label>
+            <input class="if-input" id="cot-coord" name="projeto_coordenador" maxlength="100" data-mask="letras" data-valida="nome">
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cot-vig">Vigência ou prestação de contas <span class="if-opt">(opcional)</span></label>
+            <input class="if-input" id="cot-vig" name="projeto_vigencia" type="date">
+            <p class="if-hint">Ajuda a priorizar o seu atendimento.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="if-sub" data-if="pagador:publico" hidden>
+        <p class="if-sub__title">Órgão ou instituição pública</p>
+        <div class="if-grid">
+          <div class="if-field">
+            <label class="if-label" for="cot-tipocompra">Tipo de compra <span class="if-req" aria-hidden="true">*</span></label>
+            <select class="if-input" id="cot-tipocompra" name="publico_tipo_compra" required>
+              <option value="">Selecione</option>
+              <option>Compra direta</option><option>Dispensa</option><option>Pregão</option><option>Ata de registro de preço</option>
+            </select>
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cot-processo">Nº do processo <span class="if-opt">(opcional)</span></label>
+            <input class="if-input" id="cot-processo" name="publico_processo" maxlength="40" placeholder="Processo, pregão ou empenho">
+          </div>
+        </div>
+        <div class="if-field">
+          <label class="if-label" id="cot-edital-rotulo" for="cot-edital">Edital ou termo de referência <span class="if-opt">(opcional)</span></label>
+          <input class="if-file__input" id="cot-edital" name="publico_edital[]" type="file" multiple accept=".pdf,.doc,.docx" aria-labelledby="cot-edital-rotulo" aria-describedby="cot-edital-formatos">
+          <label class="if-drop" for="cot-edital">
+            <svg class="if-drop__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            <span class="if-drop__text">Arraste os arquivos aqui ou <span class="if-drop__link">clique para anexar</span></span>
+            <span class="if-drop__hint" id="cot-edital-formatos">PDF ou Word. Até 5 arquivos de 10 MB cada</span>
+          </label>
+          <ul class="if-files" aria-label="Arquivos do edital" hidden></ul>
+          <p class="if-files__count" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ENTREGA (ViaCEP) -->
+    <section class="if-sec" aria-labelledby="cot-s2" data-cep-grupo>
+      <h2 class="if-sec__title" id="cot-s2">2. Endereço de entrega</h2>
+      <div class="if-grid if-grid--cep">
+        <div class="if-field">
+          <label class="if-label" for="cot-cep">CEP <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cot-cep" name="entrega_cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="shipping postal-code" data-mask="cep" data-viacep required>
+          <button type="button" class="if-btn-sec" aria-expanded="false" aria-controls="cot-cepbusca" data-cep-busca-abrir><svg class="if-btn-sec__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>Não sei meu CEP</button>
+          <p class="if-hint" data-cep-status aria-live="polite"></p>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cot-rua">Rua <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cot-rua" name="entrega_rua" maxlength="120" data-cep="logradouro" required>
+        </div>
+      </div>
+      <!-- Busca de CEP pelo endereço (ViaCEP). Campos sem name e fora da validação. -->
+      <div class="if-cepbusca" id="cot-cepbusca" data-cep-busca hidden>
+        <p class="if-cepbusca__intro">Informe a UF, a cidade e a rua. Depois escolha o CEP na lista.</p>
+        <div class="if-cepbusca__campos">
+          <div class="if-field">
+            <label class="if-label" for="cot-busca-uf">UF</label>
+            <select class="if-input" id="cot-busca-uf" data-cep-busca-uf data-ignorar-validacao>
+              <option value="">Selecione</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option>
+              <option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+            </select>
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cot-busca-cidade">Cidade</label>
+            <input class="if-input" id="cot-busca-cidade" maxlength="60" data-mask="letras" data-cep-busca-cidade data-ignorar-validacao>
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cot-busca-rua">Rua</label>
+            <input class="if-input" id="cot-busca-rua" maxlength="120" data-cep-busca-rua data-ignorar-validacao>
+          </div>
+        </div>
+        <button type="button" class="if-btn if-btn--sm" data-cep-busca-buscar>Buscar CEP</button>
+        <div class="if-cepbusca__res" aria-live="polite" data-cep-busca-res></div>
+      </div>
+      <div class="if-grid if-grid--num">
+        <div class="if-field">
+          <label class="if-label" for="cot-num">Número <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cot-num" name="entrega_numero" inputmode="numeric" maxlength="5" data-mask="num5" required>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cot-comp">Complemento <span class="if-opt">(opcional)</span></label>
+          <input class="if-input" id="cot-comp" name="entrega_complemento" maxlength="60">
+        </div>
+      </div>
+      <div class="if-grid">
+        <div class="if-field">
+          <label class="if-label" for="cot-bairro">Bairro <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cot-bairro" name="entrega_bairro" maxlength="60" data-cep="bairro" required>
+        </div>
+        <div class="if-grid if-grid--cid">
+          <div class="if-field">
+            <label class="if-label" for="cot-cidade">Cidade <span class="if-req" aria-hidden="true">*</span></label>
+            <input class="if-input" id="cot-cidade" name="entrega_cidade" maxlength="60" data-cep="localidade" data-mask="letras" required>
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cot-uf">UF <span class="if-req" aria-hidden="true">*</span></label>
+            <select class="if-input" id="cot-uf" name="entrega_uf" data-cep="uf" required>
+              <option value="">Selecione</option>
+              <option>AC</option>
+              <option>AL</option>
+              <option>AP</option>
+              <option>AM</option>
+              <option>BA</option>
+              <option>CE</option>
+              <option>DF</option>
+              <option>ES</option>
+              <option>GO</option>
+              <option>MA</option>
+              <option>MT</option>
+              <option>MS</option>
+              <option>MG</option>
+              <option>PA</option>
+              <option>PB</option>
+              <option>PR</option>
+              <option>PE</option>
+              <option>PI</option>
+              <option>RJ</option>
+              <option>RN</option>
+              <option>RS</option>
+              <option>RO</option>
+              <option>RR</option>
+              <option>SC</option>
+              <option>SP</option>
+              <option>SE</option>
+              <option>TO</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="if-field">
+        <label class="if-label" for="cot-sala">Prédio, bloco, laboratório ou sala <span class="if-opt">(opcional)</span></label>
+        <input class="if-input" id="cot-sala" name="entrega_local" maxlength="80" placeholder="Ex.: Bloco B, Lab. de Microbiologia, sala 12">
+      </div>
+      <div class="if-grid">
+        <div class="if-field">
+          <label class="if-label" for="cot-rec">Nome de quem vai receber <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cot-rec" name="recebedor_nome" maxlength="100" data-mask="letras" data-valida="nome" required>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cot-rectel">Telefone de quem vai receber <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cot-rectel" name="recebedor_telefone" type="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" data-mask="tel" required>
+        </div>
+      </div>
+      <div class="if-field">
+        <label class="if-label" for="cot-hor">Horário de recebimento ou agendamento <span class="if-opt">(opcional)</span></label>
+        <input class="if-input" id="cot-hor" name="entrega_horario" maxlength="80" placeholder="Ex.: seg. a sex., 8h às 17h">
+      </div>
+      <fieldset class="if-seg">
+        <legend class="if-label">O local recebe material refrigerado ou congelado? <span class="if-req" aria-hidden="true">*</span></legend>
+        <div class="if-row">
+          <label class="if-check"><input type="radio" name="recebe_refrigerado" value="sim" data-msg-obrigatorio="Escolha uma opção. Se não souber, marque Não sei." required> Sim</label>
+          <label class="if-check"><input type="radio" name="recebe_refrigerado" value="nao"> Não</label>
+          <label class="if-check"><input type="radio" name="recebe_refrigerado" value="nao_sei"> Não sei</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- 3. FATURAMENTO -->
+    <section class="if-sec" aria-labelledby="cot-s3">
+      <h2 class="if-sec__title" id="cot-s3">3. Faturamento</h2>
+      <fieldset class="if-seg if-seg--short">
+        <legend class="if-label">O endereço de faturamento é igual ao de entrega? <span class="if-req" aria-hidden="true">*</span></legend>
+        <div class="if-seg__opts">
+          <label class="if-pill"><input type="radio" name="fat_igual" value="sim" checked required><span>Sim</span></label>
+          <label class="if-pill"><input type="radio" name="fat_igual" value="nao"><span>Não</span></label>
+        </div>
+      </fieldset>
+
+      <div class="if-sub" data-if="fat_igual:nao" data-cep-grupo hidden>
+        <p class="if-sub__title">Endereço de faturamento</p>
+        <div class="if-grid if-grid--cep">
+          <div class="if-field">
+            <label class="if-label" for="cot-fcep">CEP <span class="if-req" aria-hidden="true">*</span></label>
+            <input class="if-input" id="cot-fcep" name="fat_cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="billing postal-code" data-mask="cep" data-viacep required>
+            <button type="button" class="if-btn-sec" aria-expanded="false" aria-controls="cot-fcepbusca" data-cep-busca-abrir><svg class="if-btn-sec__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>Não sei meu CEP</button>
+            <p class="if-hint" data-cep-status aria-live="polite"></p>
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cot-frua">Rua <span class="if-req" aria-hidden="true">*</span></label>
+            <input class="if-input" id="cot-frua" name="fat_rua" maxlength="120" data-cep="logradouro" required>
+          </div>
+        </div>
+        <!-- Busca de CEP pelo endereço (ViaCEP). Campos sem name e fora da validação. -->
+        <div class="if-cepbusca" id="cot-fcepbusca" data-cep-busca hidden>
+          <p class="if-cepbusca__intro">Informe a UF, a cidade e a rua. Depois escolha o CEP na lista.</p>
+          <div class="if-cepbusca__campos">
+            <div class="if-field">
+              <label class="if-label" for="cot-fbusca-uf">UF</label>
+              <select class="if-input" id="cot-fbusca-uf" data-cep-busca-uf data-ignorar-validacao>
+                <option value="">Selecione</option>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option>
+                <option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+              </select>
+            </div>
+            <div class="if-field">
+              <label class="if-label" for="cot-fbusca-cidade">Cidade</label>
+              <input class="if-input" id="cot-fbusca-cidade" maxlength="60" data-mask="letras" data-cep-busca-cidade data-ignorar-validacao>
+            </div>
+            <div class="if-field">
+              <label class="if-label" for="cot-fbusca-rua">Rua</label>
+              <input class="if-input" id="cot-fbusca-rua" maxlength="120" data-cep-busca-rua data-ignorar-validacao>
+            </div>
+          </div>
+          <button type="button" class="if-btn if-btn--sm" data-cep-busca-buscar>Buscar CEP</button>
+          <div class="if-cepbusca__res" aria-live="polite" data-cep-busca-res></div>
+        </div>
+        <div class="if-grid if-grid--num">
+          <div class="if-field">
+            <label class="if-label" for="cot-fnum">Número <span class="if-req" aria-hidden="true">*</span></label>
+            <input class="if-input" id="cot-fnum" name="fat_numero" inputmode="numeric" maxlength="5" data-mask="num5" required>
+          </div>
+          <div class="if-field">
+            <label class="if-label" for="cot-fcomp">Complemento <span class="if-opt">(opcional)</span></label>
+            <input class="if-input" id="cot-fcomp" name="fat_complemento" maxlength="60">
+          </div>
+        </div>
+        <div class="if-grid">
+          <div class="if-field">
+            <label class="if-label" for="cot-fbairro">Bairro <span class="if-req" aria-hidden="true">*</span></label>
+            <input class="if-input" id="cot-fbairro" name="fat_bairro" maxlength="60" data-cep="bairro" required>
+          </div>
+          <div class="if-grid if-grid--cid">
+            <div class="if-field">
+              <label class="if-label" for="cot-fcidade">Cidade <span class="if-req" aria-hidden="true">*</span></label>
+              <input class="if-input" id="cot-fcidade" name="fat_cidade" maxlength="60" data-cep="localidade" data-mask="letras" required>
+            </div>
+            <div class="if-field">
+              <label class="if-label" for="cot-fuf">UF <span class="if-req" aria-hidden="true">*</span></label>
+              <select class="if-input" id="cot-fuf" name="fat_uf" data-cep="uf" required>
+                <option value="">Selecione</option>
+                <option>AC</option>
+                <option>AL</option>
+                <option>AP</option>
+                <option>AM</option>
+                <option>BA</option>
+                <option>CE</option>
+                <option>DF</option>
+                <option>ES</option>
+                <option>GO</option>
+                <option>MA</option>
+                <option>MT</option>
+                <option>MS</option>
+                <option>MG</option>
+                <option>PA</option>
+                <option>PB</option>
+                <option>PR</option>
+                <option>PE</option>
+                <option>PI</option>
+                <option>RJ</option>
+                <option>RN</option>
+                <option>RS</option>
+                <option>RO</option>
+                <option>RR</option>
+                <option>SC</option>
+                <option>SP</option>
+                <option>SE</option>
+                <option>TO</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="if-grid">
+        <div class="if-field">
+          <label class="if-label" for="cot-nfe">E-mail para a nota fiscal <span class="if-req" aria-hidden="true">*</span></label>
+          <input class="if-input" id="cot-nfe" name="email_nf" type="email" maxlength="100" data-valida="email" required>
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cot-finnome">Contato financeiro <span class="if-opt">(opcional)</span></label>
+          <input class="if-input" id="cot-finnome" name="financeiro_nome" maxlength="100" placeholder="Nome" data-mask="letras" data-valida="nome">
+        </div>
+        <div class="if-field">
+          <label class="if-label" for="cot-fintel">Telefone do financeiro <span class="if-opt">(opcional)</span></label>
+          <input class="if-input" id="cot-fintel" name="financeiro_telefone" type="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" data-mask="tel">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DETALHES -->
+    <section class="if-sec" aria-labelledby="cot-s4">
+      <h2 class="if-sec__title" id="cot-s4">4. Detalhes da cotação</h2>
+      <fieldset class="if-seg">
+        <legend class="if-label">Aceita produto equivalente de outra marca? <span class="if-req" aria-hidden="true">*</span></legend>
+        <div class="if-row">
+          <label class="if-check"><input type="radio" name="aceita_equivalente" value="sim" required> Sim</label>
+          <label class="if-check"><input type="radio" name="aceita_equivalente" value="nao"> Não</label>
+        </div>
+        <p class="if-hint">Assim podemos sugerir alternativas com melhor prazo ou preço.</p>
+      </fieldset>
+      <div class="if-field">
+        <label class="if-label" for="cot-obs">Observações <span class="if-opt">(opcional)</span></label>
+        <textarea class="if-input if-input--obs" id="cot-obs" name="observacoes" maxlength="1000" data-contador data-contador-alerta="950"></textarea>
+      </div>
+      <div class="if-field">
+        <label class="if-label" id="cot-anexo-rotulo" for="cot-anexo">Anexo: lista de itens ou especificação técnica <span class="if-opt">(opcional)</span></label>
+        <input class="if-file__input" id="cot-anexo" name="anexo[]" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.png" aria-labelledby="cot-anexo-rotulo" aria-describedby="cot-anexo-formatos">
+        <label class="if-drop" for="cot-anexo">
+          <svg class="if-drop__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          <span class="if-drop__text">Arraste os arquivos aqui ou <span class="if-drop__link">clique para anexar</span></span>
+          <span class="if-drop__hint" id="cot-anexo-formatos">PDF, Word, Excel ou imagem. Até 5 arquivos de 10 MB cada</span>
+        </label>
+        <ul class="if-files" aria-label="Arquivos do anexo" hidden></ul>
+        <p class="if-files__count" aria-live="polite" hidden></p>
+      </div>
+      <button type="submit" class="if-btn">Enviar cotação</button>
+    </section>
+
+  </form>
+</main>
+<script src="formularios.js"></script>
+</body>
+</html>
